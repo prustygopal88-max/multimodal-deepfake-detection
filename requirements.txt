@@ -1,0 +1,10 @@
+Flask
+opencv-python
+librosa
+numpy
+joblib
+matplotlib
+scikit-image
+scikit-learn
+xgboost
+gunicorn

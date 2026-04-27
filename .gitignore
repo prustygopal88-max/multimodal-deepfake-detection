@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+uploads/
+temp_frames/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.mp3
