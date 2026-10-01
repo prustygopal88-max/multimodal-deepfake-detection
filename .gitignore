@@ -1,10 +1,58 @@
+# =========================================================
+# Veritas AI - Git Ignore Policy
+# =========================================================
+
+# Python Bytecode & Cache
 __pycache__/
-*.pyc
-uploads/
-temp_frames/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# User Uploads & Temporary Frame Dumps
+uploads/*
+!uploads/.gitkeep
+temp_frames/*
+!temp_frames/.gitkeep
+
+# Large Datasets, ZIP Archives & Raw Training Data
+archive*/
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Raw Media Test Dumps
 *.mp4
 *.avi
 *.mov
 *.mkv
 *.wav
 *.mp3
+*.flac
+*.m4a
+
+# Large Model Binaries (>100MB exceeds GitHub hard limit)
+# Note: img_model.pkl is ~268 MB.
+# Keep README.md so the folder exists with download instructions.
+saved_models/*.pkl
+!saved_models/README.md
+
+# Operating System & IDE Specific
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local clone artifacts
+git/
