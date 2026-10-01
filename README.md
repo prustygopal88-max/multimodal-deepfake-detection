@@ -8,7 +8,7 @@
 [![Librosa](https://img.shields.io/badge/Librosa-0.10+-2ca02c?style=for-the-badge)](https://librosa.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
-![Veritas AI Hero Banner](assets/hero_banner.png)
+![Veritas AI Hero Banner](screenshots/hero_banner.png)
 
 ---
 
@@ -34,7 +34,7 @@ Here is a look at the system's actual detection outputs, visual heatmaps, acoust
 ### 1. Multimodal Web Dashboard & Live Forensic Audit
 The web interface features an executive dark glassmorphism design with real-time radial probability meters, multimodal ingestion zones, and automated forensic rationale generation.
 
-![Multimodal Dashboard Preview](assets/dashboard_preview.png)
+![Multimodal Dashboard Preview](screenshots/dashboard_preview.png)
 
 *Figure 1: VERITAS AI Executive Dashboard showing live cross-modal deepfake detection with probability gauges and individual modality cards.*
 
@@ -43,7 +43,7 @@ The web interface features an executive dark glassmorphism design with real-time
 ### 2. Spatial Vision & HOG Gradient Residual Diagnostics
 Generative face swaps and diffusion synthesized images exhibit unnatural gradient distribution along facial contours and high-frequency edge seams. The system isolates these markers through composite HOG flow vectors and Laplacian edge sharpness residual maps.
 
-![Image Forensics Diagnostics](assets/image_forensics_output.png)
+![Image Forensics Diagnostics](screenshots/image_forensics_output.png)
 
 *Figure 2: Spatial Vision Forensic Panel — Input image (left), HOG gradient vector field (mid-left), Laplacian boundary residual heatmap (mid-right), and composite multi-layer overlay (right).*
 
@@ -56,7 +56,7 @@ Generative face swaps and diffusion synthesized images exhibit unnatural gradien
 ### 3. Acoustic Cepstral & MFCC Spectrogram Diagnostics
 Synthetic speech engines and neural vocoders (e.g., Tacotron, VITS, ElevenLabs) often distort high-frequency harmonic structure and phase transitions. VERITAS AI decomposes the vocal signal into a time-domain waveform and 30 Mel-Frequency Cepstral Coefficients (MFCC).
 
-![Audio Forensics Diagnostics](assets/audio_forensics_output.png)
+![Audio Forensics Diagnostics](screenshots/audio_forensics_output.png)
 
 *Figure 3: Acoustic Forensic Panel — Time-domain amplitude waveform (top) and 30-band MFCC Spectrogram Heatmap across 0–8000 Hz (bottom).*
 
@@ -69,7 +69,7 @@ Synthetic speech engines and neural vocoders (e.g., Tacotron, VITS, ElevenLabs) 
 ### 4. Comparative Dual-Stream A/B Forensic Inspector
 Enables forensic investigators to compare an authenticated reference media file directly against a suspect file, computing the delta shift ($\Delta$) in synthetic probability and feature metrics.
 
-![Comparative A/B Forensics View](assets/comparison_view.png)
+![Comparative A/B Forensics View](screenshots/comparison_view.png)
 
 *Figure 4: Comparative A/B Differential Inspection — Authentic Stream A vs Synthetic Stream B with quantitative delta calculation.*
 
@@ -79,7 +79,7 @@ Enables forensic investigators to compare an authenticated reference media file 
 
 The detection pipeline consists of four decoupled layers: Ingestion & Preprocessing, Micro-Feature Extraction, Supervised Inference, and Calibrated Late-Fusion Decision:
 
-![System Pipeline Architecture](assets/pipeline_architecture.png)
+![System Pipeline Architecture](screenshots/pipeline_architecture.png)
 
 *Figure 5: Complete end-to-end multimodal architecture from raw media input to late-fusion verdict.*
 
@@ -127,7 +127,7 @@ Evaluated on benchmark datasets including FaceForensics++, Deepfake Detection Ch
 
 ```
 Multimodal-fake-media-detection/
-├── assets/                          # High-resolution architectural & forensic visual assets
+├── screenshots/                     # High-resolution architectural & forensic visual assets
 │   ├── hero_banner.png              # Project banner graphic
 │   ├── dashboard_preview.png        # Web GUI dashboard screenshot
 │   ├── image_forensics_output.png   # HOG vector field & Laplacian overlay
