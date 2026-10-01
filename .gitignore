@@ -21,6 +21,8 @@ uploads/*
 !uploads/.gitkeep
 temp_frames/*
 !temp_frames/.gitkeep
+outputs/*
+!outputs/.gitkeep
 
 # Large Datasets, ZIP Archives & Raw Training Data
 archive*/

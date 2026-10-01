@@ -12,7 +12,7 @@
 
 <br/>
 
-<img src="assets/hero_banner.png" alt="Veritas AI Hero Banner" width="100%" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
+![Veritas AI Hero Banner](./assets/hero_banner.png)
 
 </div>
 
@@ -40,20 +40,18 @@ Here is a look at the system's actual detection outputs, visual heatmaps, acoust
 ### 1. Multimodal Web Dashboard & Live Forensic Audit
 The web interface features an executive dark glassmorphism design with real-time radial probability meters, multimodal ingestion zones, and automated forensic rationale generation.
 
-<div align="center">
-  <img src="assets/dashboard_preview.png" alt="Multimodal Dashboard Preview" width="95%" style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" />
-  <p><em>Figure 1: VERITAS AI Executive Dashboard showing live cross-modal deepfake detection with probability gauges and individual modality cards.</em></p>
-</div>
+![Multimodal Dashboard Preview](./assets/dashboard_preview.png)
+
+*Figure 1: VERITAS AI Executive Dashboard showing live cross-modal deepfake detection with probability gauges and individual modality cards.*
 
 ---
 
 ### 2. Spatial Vision & HOG Gradient Residual Diagnostics
 Generative face swaps and diffusion synthesized images exhibit unnatural gradient distribution along facial contours and high-frequency edge seams. The system isolates these markers through composite HOG flow vectors and Laplacian edge sharpness residual maps.
 
-<div align="center">
-  <img src="assets/image_forensics_output.png" alt="Image Forensics Diagnostics" width="95%" style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" />
-  <p><em>Figure 2: Spatial Vision Forensic Panel — Input image (left), HOG gradient vector field (mid-left), Laplacian boundary residual heatmap (mid-right), and composite multi-layer overlay (right).</em></p>
-</div>
+![Image Forensics Diagnostics](./assets/image_forensics_output.png)
+
+*Figure 2: Spatial Vision Forensic Panel — Input image (left), HOG gradient vector field (mid-left), Laplacian boundary residual heatmap (mid-right), and composite multi-layer overlay (right).*
 
 * **Green Layer**: Directional gradient orientation flux (HOG 9-bin feature descriptor).
 * **Red Layer**: 2nd-order Laplacian differential operator exposing boundary blending and generative blurring artifacts.
@@ -64,10 +62,9 @@ Generative face swaps and diffusion synthesized images exhibit unnatural gradien
 ### 3. Acoustic Cepstral & MFCC Spectrogram Diagnostics
 Synthetic speech engines and neural vocoders (e.g., Tacotron, VITS, ElevenLabs) often distort high-frequency harmonic structure and phase transitions. VERITAS AI decomposes the vocal signal into a time-domain waveform and 30 Mel-Frequency Cepstral Coefficients (MFCC).
 
-<div align="center">
-  <img src="assets/audio_forensics_output.png" alt="Audio Forensics Diagnostics" width="95%" style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" />
-  <p><em>Figure 3: Acoustic Forensic Panel — Time-domain amplitude waveform (top) and 30-band MFCC Spectrogram Heatmap across 0–8000 Hz (bottom).</em></p>
-</div>
+![Audio Forensics Diagnostics](./assets/audio_forensics_output.png)
+
+*Figure 3: Acoustic Forensic Panel — Time-domain amplitude waveform (top) and 30-band MFCC Spectrogram Heatmap across 0–8000 Hz (bottom).*
 
 * **Waveform Profile**: Identifies abnormal pitch modulation and unnatural mechanical silences.
 * **30-Band MFCC Heatmap**: Evaluates vocal tract resonance continuity and cepstral energy dispersion.
@@ -78,10 +75,9 @@ Synthetic speech engines and neural vocoders (e.g., Tacotron, VITS, ElevenLabs) 
 ### 4. Comparative Dual-Stream A/B Forensic Inspector
 Enables forensic investigators to compare an authenticated reference media file directly against a suspect file, computing the delta shift ($\Delta$) in synthetic probability and feature metrics.
 
-<div align="center">
-  <img src="assets/comparison_view.png" alt="Comparative A/B Forensics View" width="95%" style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" />
-  <p><em>Figure 4: Comparative A/B Differential Inspection — Authentic Stream A vs Synthetic Stream B with quantitative delta calculation.</em></p>
-</div>
+![Comparative A/B Forensics View](./assets/comparison_view.png)
+
+*Figure 4: Comparative A/B Differential Inspection — Authentic Stream A vs Synthetic Stream B with quantitative delta calculation.*
 
 ---
 
@@ -89,10 +85,9 @@ Enables forensic investigators to compare an authenticated reference media file 
 
 The detection pipeline consists of four decoupled layers: Ingestion & Preprocessing, Micro-Feature Extraction, Supervised Inference, and Calibrated Late-Fusion Decision:
 
-<div align="center">
-  <img src="assets/pipeline_architecture.png" alt="System Pipeline Architecture" width="95%" style="border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" />
-  <p><em>Figure 5: Complete end-to-end multimodal architecture from raw media input to late-fusion verdict.</em></p>
-</div>
+![System Pipeline Architecture](./assets/pipeline_architecture.png)
+
+*Figure 5: Complete end-to-end multimodal architecture from raw media input to late-fusion verdict.*
 
 ### Architectural Mechanics:
 

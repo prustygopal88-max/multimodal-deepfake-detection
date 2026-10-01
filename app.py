@@ -100,8 +100,14 @@ def fig_to_base64(fig):
 
 def image_file_to_base64(path):
     try:
-        with open(path, "rb") as f:
-            return base64.b64encode(f.read()).decode("utf-8")
+        img = cv2.imread(path)
+        if img is None:
+            return None
+        img = cv2.resize(img, (256, 256))
+        ok, enc = cv2.imencode(".png", img)
+        if not ok:
+            return None
+        return base64.b64encode(enc.tobytes()).decode("utf-8")
     except Exception:
         return None
 
@@ -138,7 +144,7 @@ def make_hog_overlay_base64(image_path):
     if img_bgr is None:
         return None
 
-    img_bgr = cv2.resize(img_bgr, IMG_SIZE)
+    img_bgr = cv2.resize(img_bgr, (256, 256))
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
 
     _, hog_vis = extract_hog_with_visual(gray / 255.0)
@@ -1165,18 +1171,18 @@ HTML_TEMPLATE = """
 
         .visual-box {
             background: #090d16;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px;
             text-align: center;
         }
 
         .visual-box img {
             width: 100%;
-            height: auto;
-            max-height: 180px;
-            object-fit: cover;
-            border-radius: 6px;
+            height: 220px;
+            object-fit: contain;
+            background: #050811;
+            border-radius: 8px;
             display: block;
         }
 
@@ -1377,7 +1383,7 @@ HTML_TEMPLATE = """
                         <span class="badge-pill" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">1 to 3 Modalities</span>
                     </div>
 
-                    <form id="scan-form" method="POST" action="/scan" enctype="multipart/form-data" onsubmit="showLoading()">
+                    <form id="scan-form" method="POST" action="/scan#results-section" enctype="multipart/form-data" onsubmit="showLoading()">
                         <!-- Image Dropzone -->
                         <div class="upload-slot">
                             <div class="upload-label">
@@ -1431,7 +1437,7 @@ HTML_TEMPLATE = """
                 </div>
 
                 <!-- Right: Forensic Intelligence Results -->
-                <div class="glass-card">
+                <div class="glass-card" id="results-section">
                     <div class="card-header">
                         <h2>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>

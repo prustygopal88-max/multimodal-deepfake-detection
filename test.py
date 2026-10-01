@@ -345,9 +345,28 @@ for r in results:
 
 if probs_for_fusion:
     final_score = float(np.mean(probs_for_fusion))
-    final_label = decide_label(final_score)
-
     print("\n================ FINAL CROSS-MODAL RESULT ================")
     print("Final Prediction:", final_label)
     print("Final Fake Probability:", round(final_score * 100, 2), "%")
     print("Final Real Probability:", round((1 - final_score) * 100, 2), "%")
+
+    # Generate and save diagnostic output images
+    os.makedirs("outputs", exist_ok=True)
+    if image_path and os.path.exists(image_path):
+        img_bgr = cv2.imread(image_path)
+        if img_bgr is not None:
+            img_bgr = cv2.resize(img_bgr, (256, 256))
+            gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+            _, hog_vis = hog(gray / 255.0, orientations=9, pixels_per_cell=(8, 8), cells_per_block=(2, 2), block_norm="L2-Hys", visualize=True)
+            hog_norm = cv2.normalize(hog_vis, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+            sharp_map = cv2.Laplacian(gray, cv2.CV_64F)
+            sharp_norm = cv2.normalize(np.abs(sharp_map), None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+            overlay = img_bgr.copy()
+            green = np.zeros_like(img_bgr); green[:, :, 1] = hog_norm
+            red = np.zeros_like(img_bgr); red[:, :, 2] = sharp_norm
+            overlay = cv2.addWeighted(overlay, 0.70, green, 0.75, 0)
+            overlay = cv2.addWeighted(overlay, 0.85, red, 0.50, 0)
+            side_by_side = np.hstack([img_bgr, overlay])
+            out_img = os.path.join("outputs", "forensic_image_overlay.png")
+            cv2.imwrite(out_img, side_by_side)
+            print(f"[+] Spatial vision overlay saved: {out_img}")
