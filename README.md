@@ -255,6 +255,6 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## 👥 Authors & Acknowledgments
 
-- **Project Lead**: Gopal Prusty ,Aditya Tambe
+- **Project Lead**: Gopal Prusty, Aditya Tambe
 - **Technologies Used**: OpenCV, Librosa, Scikit-learn, XGBoost, Flask, Matplotlib.
 - Developed as a Final Year Capstone Project in Multimedia Artificial Intelligence & Cyber Forensics.
